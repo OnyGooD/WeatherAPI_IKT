@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Időjárás Előrejelző</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cloud-sun"></i> Időjárás Előrejelző</h1>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" id="cityInput" placeholder="Add meg a város nevét (pl. Budapest)" value="Budapest">
+                    <button id="searchBtn"><i class="fas fa-search"></i> Keresés</button>
+                </div>
+            </div>
+
+            <div id="currentWeatherSection" class="content-section active">
+                <div class="weather-cards">
+                    <div class="main-card current-weather">
+                        <h2><i class="fas fa-location-dot"></i> <span id="currentCity">-</span></h2>
+                        <div class="current-weather-main">
+                            <div class="current-temp">
+                                <div class="temp-value" id="currentTemp">-</div>
+                                <div class="weather-desc" id="currentWeatherDesc">-</div>
+                            </div>
+                            <div class="current-icon" id="currentWeatherIcon">
+                                <i class="fas fa-question"></i>
+                            </div>
+                        </div>
+                        <div class="weather-details">
+                            <div class="detail-item">
+                                <div class="detail-label"><i class="fas fa-temperature-low"></i> Minimum</div>
+                                <div class="detail-value" id="minTemp">- °C</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label"><i class="fas fa-temperature-high"></i> Maximum</div>
+                                <div class="detail-value" id="maxTemp">- °C</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label"><i class="fas fa-droplet"></i> Páratartalom</div>
+                                <div class="detail-value" id="humidity">- %</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label"><i class="fas fa-wind"></i> Szél</div>
+                                <div class="detail-value" id="windSpeed">- km/h</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label"><i class="fas fa-sun"></i> Napkelte</div>
+                                <div class="detail-value" id="sunrise">-</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label"><i class="fas fa-moon"></i> Naplemente</div>
+                                <div class="detail-value" id="sunset">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="forecastSection" class="content-section">
+                <div class="main-card forecast">
+                    <h2><i class="fas fa-calendar-week"></i> 7 Napos Előrejelzés</h2>
+                    <div class="forecast-container" id="forecastContainer">
+                    </div>
+                </div>
+            </div>
+
+            <div id="chartSection" class="content-section">
+                <div class="chart-container">
+                    <div class="main-card">
+                        <h2><i class="fas fa-chart-line"></i> Hőmérséklet Trend</h2>
+                        <div class="chart-wrapper">
+                            <canvas id="temperatureChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-container">
+                <button class="nav-btn active" data-section="currentWeatherSection">
+                    <i class="fas fa-home"></i>
+                    <span>Ma</span>
+                </button>
+                <button class="nav-btn" data-section="forecastSection">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Előrejelzés</span>
+                </button>
+                <button class="nav-btn" data-section="chartSection">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Grafikon</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
